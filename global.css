@@ -2,7 +2,56 @@
 @import 'uniwind';
 
 /*
- * Uniwind requires direct color values, not CSS variable references.
- * Using Tailwind's built-in zinc palette for a monochromatic design.
- * Dark mode is handled via dark: variant classes in components.
+ * Design tokens. "Confidential study guide": warm paper, ink, and a
+ * rubber-stamp red used sparingly for emphasis and the active state.
+ * Every variant must define the same set of variables.
  */
+@layer theme {
+  :root {
+    @variant light {
+      --color-paper: #f4f2ed;
+      --color-surface: #ffffff;
+      --color-sunken: #ebe8e1;
+      --color-ink: #1a1815;
+      --color-ink-soft: #46423b;
+      --color-ink-muted: #807a70;
+      --color-rule: #e4e0d8;
+      --color-rule-strong: #d3cec4;
+      --color-stamp: #b42318;
+      --color-stamp-soft: #f7e6e2;
+      --color-on-stamp: #ffffff;
+    }
+
+    @variant dark {
+      --color-paper: #0f0e0c;
+      --color-surface: #1c1a17;
+      --color-sunken: #26231f;
+      --color-ink: #f1ece2;
+      --color-ink-soft: #cdc5b7;
+      --color-ink-muted: #968d7f;
+      --color-rule: #2d2a24;
+      --color-rule-strong: #3d3931;
+      --color-stamp: #ef5a48;
+      --color-stamp-soft: #3a1c17;
+      --color-on-stamp: #12110e;
+    }
+  }
+}
+
+@theme {
+  --font-serif: 'Fraunces_600SemiBold';
+  --font-serif-regular: 'Fraunces_400Regular';
+  --font-serif-italic: 'Fraunces_400Regular_Italic';
+}
+
+@utility border-hairline {
+  border-width: hairlineWidth();
+}
+
+@utility h-hairline {
+  height: hairlineWidth();
+}
+
+@utility w-hairline {
+  width: hairlineWidth();
+}

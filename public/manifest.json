@@ -4,8 +4,8 @@
   "description": "Helsingin yliopiston kognitiotieteen opintopiiri",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#09090b",
+  "background_color": "#f4f2ed",
+  "theme_color": "#f4f2ed",
   "icons": [
     {
       "src": "/favicon.png",

@@ -7,11 +7,11 @@
     "icon": "./assets/images/icon.png",
     "scheme": "tiedekunta",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": false,
       "icon": "./assets/images/tiedekunta.icon",
       "bundleIdentifier": "com.tiedekunta.app",
+      "appleTeamId": "XXXXXXXXXX",
       "associatedDomains": [
         "applinks:tiedekunta.com"
       ],
@@ -27,7 +27,6 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
       "intentFilters": [
         {
@@ -63,7 +62,12 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router",
+      [
+        "expo-router",
+        {
+          "unstable_useServerDataLoaders": true
+        }
+      ],
       [
         "expo-splash-screen",
         {
@@ -75,7 +79,14 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-font",
+      "expo-image",
+      "expo-status-bar",
+      "expo-web-browser",
+      "@bacons/apple-targets",
+      "./plugins/with-pods-deployment-target",
+      "./plugins/with-scene-lifecycle"
     ],
     "experiments": {
       "typedRoutes": true,

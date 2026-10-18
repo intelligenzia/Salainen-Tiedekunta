@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { createRequestHandler } from 'expo-server/adapter/vercel';
 import path from 'path';
 

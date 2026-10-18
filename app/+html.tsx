@@ -119,8 +119,8 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="twitter:site" content="@salainentdk" />
 
         
-        <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
-        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#0f0e0c" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)" />
         <meta name="msapplication-TileColor" content="#09090b" />
         <meta name="msapplication-config" content="/browserconfig.xml" />
         <meta name="format-detection" content="telephone=no" />
@@ -132,6 +132,14 @@ export default function Root({ children }: PropsWithChildren) {
         <meta name="apple-mobile-web-app-title" content="Sal. tdk." />
         <meta name="application-name" content="Sal. tdk." />
         <meta name="mobile-web-app-capable" content="yes" />
+
+        {/* App Clip card / Smart App Banner. `app-id` is the numeric App Store
+            ID of the parent app (App Store Connect → App Information).
+            TODO: replace 0000000000 with the real App Store ID once assigned. */}
+        <meta
+          name="apple-itunes-app"
+          content="app-id=0000000000, app-clip-bundle-id=com.tiedekunta.app.Clip, app-clip-display=card"
+        />
 
         
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -176,9 +184,17 @@ export default function Root({ children }: PropsWithChildren) {
             flex-direction: column;
             height: 100%;
           }
+          body {
+            background-color: #f4f2ed;
+          }
+          @media (prefers-color-scheme: dark) {
+            body {
+              background-color: #0f0e0c;
+            }
+          }
           ::selection {
-            background-color: #27272a;
-            color: #fafafa;
+            background-color: #b42318;
+            color: #fffdf8;
           }
         `}} />
       </head>

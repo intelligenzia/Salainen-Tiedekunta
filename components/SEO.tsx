@@ -1,6 +1,6 @@
 import Head from 'expo-router/head';
 import { Platform } from 'react-native';
-import { SITE_NAME, SITE_URL, createPageMeta, type PageMeta } from '@/lib/seo';
+import { createPageMeta, type PageMeta } from '@/lib/seo';
 
 interface SEOProps extends Omit<PageMeta, 'path'> {
   path: string;
@@ -85,6 +85,5 @@ export function JsonLd({ data }: JsonLdProps) {
     </Head>
   );
 }
-
 
 

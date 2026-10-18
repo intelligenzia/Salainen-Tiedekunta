@@ -1,185 +1,71 @@
 import { SEO } from '@/components/SEO';
+import { RowGroup, SectionHeader } from '@/components/ui/editorial';
+import { NavRow, Rows } from '@/components/ui/rows';
+import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
-import { createBreadcrumbSchema, SITE_URL } from '@/lib/seo';
-import { useTheme } from '@/lib/stores/theme';
-import { useLanguage } from '@/lib/stores/language';
-import { useRouter } from 'expo-router';
-import { Check, ChevronRight, Copyright, FileText, Globe, Moon, Package, Scale, Sun } from 'lucide-react-native';
-import { Linking, Pressable, ScrollView, View } from 'react-native';
+import { haptics } from '@/lib/haptics';
+import { useColors, useTheme } from '@/lib/stores/theme';
+import Constants from 'expo-constants';
+import type { Href } from 'expo-router';
+import { Check } from 'lucide-react-native';
+import { Pressable, View } from 'react-native';
 
-interface SettingsItemProps {
-  icon: React.ComponentType<{ size: number; color: string }>;
-  title: string;
-  description?: string;
-  onPress: () => void;
-  isDark: boolean;
-  showChevron?: boolean;
-}
+const themes = [
+  { value: 'system', label: 'Järjestelmä' },
+  { value: 'light', label: 'Vaalea' },
+  { value: 'dark', label: 'Tumma' },
+] as const;
 
-function SettingsItem({ icon: Icon, title, description, onPress, isDark, showChevron = true }: SettingsItemProps) {
-  return (
-    <Pressable
-      onPress={onPress}
-      className="flex-row items-center px-4 py-4 bg-white dark:bg-zinc-800 active:bg-zinc-50 dark:active:bg-zinc-700 border-b border-zinc-100 dark:border-zinc-700"
-      accessibilityRole="button"
-      accessibilityLabel={title}
-    >
-      <View className="w-10 h-10 rounded-lg bg-zinc-100 dark:bg-zinc-700 items-center justify-center mr-3">
-        <Icon size={20} color={isDark ? '#a1a1aa' : '#3f3f46'} />
-      </View>
-      <View className="flex-1">
-        <Text className="text-zinc-900 dark:text-zinc-100 text-base font-medium">{title}</Text>
-        {description && (
-          <Text className="text-zinc-500 dark:text-zinc-400 text-sm mt-0.5">{description}</Text>
-        )}
-      </View>
-      {showChevron && <ChevronRight size={20} color={isDark ? '#52525b' : '#d4d4d8'} />}
-    </Pressable>
-  );
-}
-
-interface SettingsOptionProps {
-  title: string;
-  selected: boolean;
-  onPress: () => void;
-  isDark: boolean;
-}
-
-function SettingsOption({ title, selected, onPress, isDark }: SettingsOptionProps) {
-  return (
-    <Pressable
-      onPress={onPress}
-      className="flex-row items-center justify-between px-4 py-3 bg-white dark:bg-zinc-800 active:bg-zinc-50 dark:active:bg-zinc-700 border-b border-zinc-100 dark:border-zinc-700"
-      accessibilityRole="radio"
-      accessibilityState={{ selected }}
-    >
-      <Text className={`text-base ${selected ? 'text-zinc-900 dark:text-zinc-100 font-medium' : 'text-zinc-600 dark:text-zinc-400'}`}>
-        {title}
-      </Text>
-      {selected && <Check size={20} color={isDark ? '#fafafa' : '#18181b'} />}
-    </Pressable>
-  );
-}
+const legal: { href: Href; title: string }[] = [
+  { href: '/terms', title: 'Käyttöehdot' },
+  { href: '/license', title: 'Lisenssi' },
+  { href: '/copyright', title: 'Tekijänoikeudet' },
+  { href: '/open-source', title: 'Avoin lähdekoodi' },
+];
 
 export default function SettingsScreen() {
-  const router = useRouter();
-  const { isDark, theme, setTheme } = useTheme();
-  const { language, setLanguage, t } = useLanguage();
-
-  const breadcrumbSchema = createBreadcrumbSchema([
-    { name: t('home'), url: SITE_URL },
-    { name: t('settings'), url: `${SITE_URL}/settings` },
-  ]);
+  const { theme, setTheme } = useTheme();
+  const colors = useColors();
 
   return (
     <>
-      <SEO
-        title={t('settings')}
-        description="Salainen Tiedekunta - Asetukset ja lailliset tiedot"
-        path="/settings"
-        jsonLd={[breadcrumbSchema]}
-      />
-      <ScrollView className="flex-1 bg-zinc-50 dark:bg-zinc-900">
-        <View className="max-w-4xl mx-auto w-full">
-
-          {/* Theme Selection */}
-          <View className="mt-6">
-            <Text className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide px-4 mb-2">
-              {t('appearance')}
-            </Text>
-            <View className="bg-white dark:bg-zinc-800 border-y border-zinc-200 dark:border-zinc-700">
-              <SettingsOption
-                title={t('light')}
-                selected={theme === 'light'}
-                onPress={() => setTheme('light')}
-                isDark={isDark}
-              />
-              <SettingsOption
-                title={t('dark')}
-                selected={theme === 'dark'}
-                onPress={() => setTheme('dark')}
-                isDark={isDark}
-              />
-              <SettingsOption
-                title={t('system')}
-                selected={theme === 'system'}
-                onPress={() => setTheme('system')}
-                isDark={isDark}
-              />
-            </View>
-          </View>
-
-          {/* Language Selection */}
-          <View className="mt-6">
-            <Text className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide px-4 mb-2">
-              {t('language')}
-            </Text>
-            <View className="bg-white dark:bg-zinc-800 border-y border-zinc-200 dark:border-zinc-700">
-              <SettingsOption
-                title="Suomi"
-                selected={language === 'fi'}
-                onPress={() => setLanguage('fi')}
-                isDark={isDark}
-              />
-              <SettingsOption
-                title="English"
-                selected={language === 'en'}
-                onPress={() => setLanguage('en')}
-                isDark={isDark}
-              />
-            </View>
-          </View>
-
-          {/* Legal Information */}
-          <View className="mt-6">
-            <Text className="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-wide px-4 mb-2">
-              {t('legalInfo')}
-            </Text>
-            <View className="bg-white dark:bg-zinc-800 border-y border-zinc-200 dark:border-zinc-700">
-              <SettingsItem
-                icon={FileText}
-                title={t('termsOfUse')}
-                onPress={() => router.push('/terms')}
-                isDark={isDark}
-              />
-              <SettingsItem
-                icon={Scale}
-                title={t('license')}
-                onPress={() => router.push('/license')}
-                isDark={isDark}
-              />
-              <SettingsItem
-                icon={Copyright}
-                title={t('copyright')}
-                onPress={() => router.push('/copyright')}
-                isDark={isDark}
-              />
-              <SettingsItem
-                icon={Package}
-                title={t('openSourceLibraries')}
-                onPress={() => router.push('/open-source')}
-                isDark={isDark}
-              />
-            </View>
-          </View>
-
-          
-          <View className="mt-8 px-4 pb-8">
-            <View className="items-center">
-              <Text className="text-zinc-400 dark:text-zinc-500 text-sm">Salainen Tiedekunta</Text>
-              <Text className="text-zinc-300 dark:text-zinc-600 text-xs mt-1">Versio 1.0.0</Text>
-              <Text className="text-zinc-400 dark:text-zinc-500 text-sm mt-4">
-                © {new Date().getFullYear()} Salainen Tiedekunta
-              </Text>
-              <Pressable onPress={() => Linking.openURL('https://perttu.dev')} className="mt-2">
-                <Text className="text-zinc-500 dark:text-zinc-400 text-xs underline underline-offset-2">
-                  perttu.dev
-                </Text>
-              </Pressable>
-            </View>
-          </View>
+      <SEO title="Asetukset" description="Salainen Tiedekunta – asetukset ja lakitiedot" path="/settings" noIndex />
+      <Screen>
+        <View>
+          <SectionHeader title="Ulkoasu" />
+          <RowGroup>
+            <Rows
+              items={[...themes]}
+              keyOf={(t) => t.value}
+              render={(t) => (
+                <Pressable
+                  onPress={() => {
+                    haptics.selection();
+                    setTheme(t.value);
+                  }}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: theme === t.value }}
+                  className="flex-row items-center justify-between px-4 min-h-[48px] bg-surface active:bg-sunken"
+                >
+                  <Text className="text-ink text-[17px]">{t.label}</Text>
+                  {theme === t.value ? <Check size={18} color={colors.accent} strokeWidth={2.5} /> : null}
+                </Pressable>
+              )}
+            />
+          </RowGroup>
         </View>
-      </ScrollView>
+
+        <View>
+          <SectionHeader title="Lakitiedot" />
+          <RowGroup>
+            <Rows items={legal} keyOf={(l) => l.title} render={(l) => <NavRow href={l.href} title={l.title} />} />
+          </RowGroup>
+        </View>
+
+        <Text className="text-ink-muted text-[13px] text-center">
+          Salainen Tiedekunta · versio {Constants.expoConfig?.version ?? '1.0.0'}
+        </Text>
+      </Screen>
     </>
   );
 }

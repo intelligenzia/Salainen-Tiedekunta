@@ -4,8 +4,8 @@ Website for Salainen Tiedekunta, a cognitive science study circle at the Univers
 
 ## Tech Stack
 
-- **Framework**: Expo Router with React Native Web
-- **Styling**: NativeWind (Tailwind CSS)
+- **Framework**: Expo SDK 57, Expo Router (iOS app + React Native Web)
+- **Styling**: Uniwind (Tailwind CSS v4); design tokens in `global.css`
 - **CMS**: Contentful (REST API)
 - **Deployment**: Vercel (server-side rendering)
 - **Runtime**: Bun
@@ -30,7 +30,7 @@ EXPO_PUBLIC_CONTENTFUL_ACCESS_TOKEN=your_access_token
 
 ```
 app/
-├── index.tsx           # Home page
+├── (tabs)/(home)/      # Home page (/)
 ├── +html.tsx           # HTML template with global meta tags
 ├── sitemap.xml+api.ts  # Dynamic sitemap generation
 ├── robots.txt+api.ts   # robots.txt
@@ -52,3 +52,17 @@ vercel
 - **Course**: courseId, name, ects, description, teacher
 - **Major**: name, slug, introduction, courses
 - **Teacher**: name, slug, avatar
+
+## iOS
+
+```bash
+npx expo prebuild -p ios --clean
+npx expo run:ios --configuration Release
+```
+
+`plugins/` holds two local config plugins needed for Xcode 27 / the iOS 27 SDK
+(UIScene life cycle, minimum pod deployment target).
+
+App Store screenshots are generated with goldie: `goldie/goldie.config.ts`
+and the `store-*` flows in `.argent/flows`. Release steps are in
+`docs/PRODUCTION_PLAN.md`.
